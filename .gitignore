@@ -1,0 +1,59 @@
+# ---- Python ---- 
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Packaging / build
+build/
+dist/
+downloads/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+wheels/
+share/python-wheels/
+pip-wheel-metadata/
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.direnv/
+
+# Caches & tooling
+.pytest_cache/
+.cache/
+__pypackages__/
+
+# Coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Logs & temp
+logs/
+*.log
+tmp/
+temp/
+
+# Editors/IDEs
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Docker / Compose
+docker-compose.override.yml
+.docker/
+.env.docker
+
+# Env files (keep secrets out of git)
+.env
+.env.*
+.envrc
