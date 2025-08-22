@@ -4,6 +4,7 @@ from typing import Optional, Dict, Any
 class StartOrderRequest(BaseModel):
     payment_id: str
     address: Optional[Dict[str, Any]] = Field(default_factory=dict)
+    manual_review_sla_seconds: int = 30  
 
 class StatusResponse(BaseModel):
     status: str

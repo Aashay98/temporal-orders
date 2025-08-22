@@ -40,6 +40,26 @@ async def get_order(order_id: str) -> Optional[Dict[str, Any]]:
         if not row: return None
         return {"order_id": row[0], "state": row[1], "address": row[2]}
 
+# --------- Payments (idempotent by payment_id)
+async def get_payment(payment_id: str) -> Optional[Dict[str, Any]]:
+    async with Session() as s:
+        row = (await s.execute(text("SELECT payment_id, order_id, status, amount FROM payments WHERE payment_id=:pid"),
+                               {"pid": payment_id})).first()
+        if not row: return None
+        return {"payment_id": row[0], "order_id": row[1], "status": row[2], "amount": float(row[3])}
+
+async def record_payment(payment_id: str, order_id: str, status: str, amount: float):
+    async with Session() as s:
+        await s.execute(
+            text("""
+            INSERT INTO payments(payment_id, order_id, status, amount)
+            VALUES (:pid, :oid, :st, :amt)
+            ON CONFLICT (payment_id) DO UPDATE SET status = EXCLUDED.status, amount = EXCLUDED.amount
+            """),
+            {"pid": payment_id, "oid": order_id, "st": status, "amt": amount},
+        )
+        await s.commit()
+
 # --------- Events
 async def log_event(order_id: str, typ: str, payload: Dict[str, Any]):
     async with Session() as s:

@@ -20,3 +20,19 @@ async def validate_order(order: dict) -> bool:
 @activity.defn(name="ChargePayment")
 async def charge_payment(order: dict, payment_id: str) -> dict:
     return await fn.payment_charged(order, payment_id)
+
+@activity.defn(name="PreparePackage")
+async def prepare_package(order: dict) -> str:
+    return await fn.package_prepared(order)
+
+@activity.defn(name="DispatchCarrier")
+async def dispatch_carrier(order: dict) -> str:
+    return await fn.carrier_dispatched(order)
+
+@activity.defn(name="MarkShipped")
+async def mark_shipped(order: dict) -> str:
+    return await fn.order_shipped(order)
+
+@activity.defn(name="UpdateAddress")
+async def update_address(order_id: str, address: dict) -> None:
+    await fn.update_address(order_id, address)
